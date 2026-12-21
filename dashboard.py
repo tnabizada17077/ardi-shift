@@ -1,5 +1,7 @@
 """Live shift views. Examples are read-only and never enter history or the AI pipeline."""
 import base64
+import os
+import re
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -139,7 +141,17 @@ def timeline(week, dates, open_ids, equipment):
 
 
 def footer():
-    st.html('<footer class="nvfooter"><b>Növbətçi AI</b><span>Növbə dəyişir, məlumat itmir.</span></footer>')
+    phone = os.getenv("CONTACT_PHONE", "").strip()
+    contact = ""
+    if re.fullmatch(r"\+[1-9][0-9]{6,14}", phone):
+        contact = f'<a href="tel:{phone}">{phone}</a>'
+    st.html(f"""<footer class="nvfooter">
+      <div><b>Növbətçi AI</b><small>Azərbaycan</small></div>
+      <nav aria-label="Əlaqə">
+        {contact}
+        <a href="https://github.com/tnabizada17077">Əlaqə ↗</a>
+        <a href="https://github.com/tnabizada17077/novbetci-ai#readme">Layihə haqqında ↗</a>
+      </nav></footer>""")
 
 
 def heading(label, title):
@@ -154,5 +166,3 @@ def trust():
       <div><strong>“ ”</strong><b>Ustanın öz sözləri</b>Hər bəndin altında qeydin özü göstərilir.</div>
       <div><strong>🛡️</strong><b>Auditor agent</b>Sənədi ayrıca, müstəqil olaraq qeydlə yoxlayır.</div>
     </div><div class="foot">Arxada Koordinator agent və 7 alt-agent işləyir. Təhlükəsizlik sualı məcburidir.</div>""")
-
-

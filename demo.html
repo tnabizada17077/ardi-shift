@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Növbətçi AI · İnteraktiv demo</title>
+<style>
+/*CSS*/
+*{box-sizing:border-box}body{margin:auto;max-width:1600px;background:#f5f6f8;color:#162940;font:16px/1.5 "Segoe UI",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,.switch{display:flex;align-items:center;flex-wrap:wrap;padding:14px 4%;gap:10px;background:white}
+header{border-bottom:1px solid #dce5ef}header strong{font-size:22px;letter-spacing:-.6px}header span{font-size:12px;color:#155ab4;background:#eaf3ff;border-radius:24px;padding:4px 10px;font-weight:bold}
+header a{margin-left:auto;color:#165ab9;font-weight:600;text-decoration:none}
+button{cursor:pointer;font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border:1px solid #cedcea;border-radius:24px;background:white;color:#23405f}
+button[aria-pressed=true],button:hover{background:#1664cb;border-color:#1664cb;color:white}
+.canvas{width:100%;margin:0}main{flex:1}aside,article{margin:24px 4%;padding:20px;background:white;border-radius:14px;box-shadow:0 2px 9px #1329420c}
+aside{color:#475c74}h1{font-size:clamp(24px,3vw,42px);margin:24px 4% 0}h2{margin:0 0 10px;font-size:20px}
+article p{max-width:65ch}blockquote{margin:12px 0 24px;border-left:4px solid #1664cb;padding:12px 18px;background:#f0f6ff}
+.nvfooter{margin-top:16px}#result{margin-top:16px}#result .entry{padding:16px;margin-top:10px}
+@media(max-width:600px){header a{font-size:14px}.switch{gap:6px}.switch button{flex:auto;padding:9px;font-size:14px}aside{font-size:14px}}
+</style>
+<header><strong>Növbətçi AI</strong><span>DEMO</span><a href="https://github.com/tnabizada17077/novbetci-ai">GitHub ↗</a></header>
+<nav class="switch" aria-label="Bölmələr">
+<button aria-controls="brief" aria-pressed="true">Brifinq</button>
+<button aria-controls="note" aria-pressed="false">Növbə təhvili</button>
+<button aria-controls="week" aria-pressed="false">Həftəlik cədvəl</button></nav>
+<main>
+<div id="brief"><!--BRIEF--></div>
+<div id="note" hidden><h1>Növbə təhvili</h1>
+<article><h2>Murad → Aysel · 07.08.2026 · Gecə</h2>
+<blockquote>Üçüncü nasos güclü titrəyirdi, saxladıq. Mexanik baxmalıdır. İkinci konveyerin sensorunu dəyişdik, indi işləyir.</blockquote>
+<button id="show" aria-expanded="false" aria-controls="result">Hazır təhvil nümunəsinə bax</button>
+<div id="result" hidden><div class="entry danger"><b>Nasos 3 · Kritik</b>Nasos dayandırılıb. Mexanik baxışı gözlənilir.</div>
+<div class="entry done"><b>Konveyer 2 · Həll olunub</b>Sensor dəyişdirildi.</div>
+<p>Qeydləri yoxladıqdan sonra növbəni qəbul edin.</p>
+<button id="accept">Qəbulu sına</button><p role="status"></p></div></article></div>
+<div id="week" hidden><h1>3–9 avqust 2026</h1><!--WEEK--></div>
+<aside><h2>İnteraktiv demo</h2>Bu nümunədə məlumatlar uydurmadır. Təhvil prosesini sınayın və ya cədvəldə növbəni seçin. Dəyişikliklər saxlanmır. Canlı AI və səsli giriş yalnız ayrıca qurulmuş tətbiqdə mövcuddur.</aside>
+</main><!--FOOT-->
+<script>
+const tabs=document.querySelectorAll('.switch button');
+for(const tab of tabs) tab.onclick=()=>{for(const b of tabs){
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==tab;
+  b.setAttribute('aria-pressed',b===tab);
+}};
+const show=document.querySelector('#show'),result=document.querySelector('#result');
+show.onclick=()=>{result.hidden=!result.hidden;show.setAttribute('aria-expanded',!result.hidden)};
+const accept=document.querySelector('#accept');
+accept.onclick=()=>{
+  const done=accept.textContent==='Qəbulu sına';
+  accept.nextElementSibling.textContent=done?'Sınaq tamamlandı. Əsl tətbiqdə qəbul vaxtı və əməkdaşın adı qeydə alınır.':'';
+  accept.textContent=done?'Yenidən sına':'Qəbulu sına';
+};
+</script></html>

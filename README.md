@@ -5,9 +5,13 @@ Sənaye 4.0 Hackathon · 2026 · Python · Streamlit · SQLite
 
 An outgoing worker says a leaking hose has been temporarily clamped. The next crew needs to know which press is affected, whether operation is restricted and who still has to replace the hose. Növbətçi AI turns mixed Azerbaijani and Russian notes into a handover with source quotes, outstanding issues and an assigned recipient.
 
-[35-second captioned walkthrough](docs/walkthrough.mp4) · [Evaluation and pilot plan](docs/VALIDATION.md) · [Architecture](docs/architecture.png)
+[Try the interactive demo](https://tnabizada17077.github.io/novbetci-ai/) · [35-second captioned walkthrough](docs/walkthrough.mp4) · [Evaluation and pilot plan](docs/VALIDATION.md) · [Architecture](docs/architecture.png)
 
 ![Worker briefing with unresolved issues and pending receipts](docs/briefing.png)
+
+[Phone layout and setup](docs/MOBILE.md)
+
+The public demo uses fictional shifts and a prepared handover. It runs in your browser without employee accounts, microphone access or AI requests. Build it locally with `python build_demo.py preview` after installing dependencies. Only publish the generated preview directory.
 
 ## Try it locally
 
