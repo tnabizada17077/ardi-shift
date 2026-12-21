@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="az"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Növbətçi AI · İnteraktiv demo</title>
+<style>
+[data-testid="stAppViewContainer"], .stApp {background:#f5f6f8;color:#1a232f}
+.eyebrow {font:700 13px/1.4 "Segoe UI",sans-serif;letter-spacing:1.4px;color:#1664cb}
+.headline {font-size:clamp(25px,2.7vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.18;margin:12px 0}
+.st-key-usta_main,.st-key-agentpanel,[data-testid="stMetric"],.trust>div,.entry,.brief {background:white;border-radius:14px;box-shadow:0 2px 9px #1329420c}
+.st-key-usta_main,.st-key-agentpanel {padding:clamp(14px,2vw,30px)}
+.st-key-usta_main [data-testid="stForm"] {padding:0;border:0}
+.st-key-usta_main .stFormSubmitButton button {width:100%;padding:12px}
+.st-key-usta_main .stFormSubmitButton p {font-size:19px;font-weight:700}
+.st-key-usta_main [data-testid="stAudioInput"] label p {font-size:21px;font-weight:700}
+.stButton button,.stFormSubmitButton button,.stDownloadButton button {border-radius:999px}
+[data-testid="stForm"],[data-testid="stExpander"] details {background:white;border-radius:14px}
+[data-testid="stMetric"],[class*="st-key-card_"],.st-key-agentpanel [data-testid="stMarkdown"] {padding:12px 16px}
+[class*="st-key-card_"],.st-key-agentpanel [data-testid="stMarkdown"] {background:#f5f6f8;border-radius:12px}
+[class*="st-key-safetyq_"] {border:2px solid #d93025;background:#fceded;padding:12px;border-radius:14px}
+[class*="st-key-tl_red_"] details {border-left:5px solid #d93025}
+[class*="st-key-tl_orange_"] details {border-left:5px solid #f27800}
+[class*="st-key-tl_green_"] details {border-left:5px solid #168b40}
+.foot {margin:16px 0;color:#1664cb;font-weight:600}
+.trust {display:grid;grid-template-columns:repeat(3,1fr);gap:20px;color:#394961}
+.trust>div {padding:24px}
+.trust strong {color:#1664cb;font-size:44px;line-height:1.2;margin-bottom:12px}
+.trust b {font-size:22px}
+@media(max-width:760px){.trust{grid-template-columns:1fr}.hero{padding:22px}.intro{font-size:15px}.alerts{padding:10px}.stMainBlockContainer{padding-inline:4%}}
+.stMainBlockContainer{max-width:1600px;padding:3.4rem 0 4rem}
+[data-testid=stHeader]{background:#f5f6f8;height:3rem}
+.stTabs [role=tablist]{padding-inline:4%!important;gap:clamp(12px,2vw,36px)}
+.stTabs [role=tab] p{font:600 15px Inter,sans-serif}
+.stTabs [role=tabpanel]{padding:0 4%!important}
+.stTabs [role=tabpanel]:has(.canvas){padding-top:0}
+.canvas{container-type:inline-size;display:block;width:108.69565%;margin-inline:-4.347825%;font-family:Inter,"Segoe UI",sans-serif;color:#1a232f}
+.canvas *{box-sizing:border-box}
+.morning,.schedule{min-height:56.25cqw;padding:6.6667cqw 6.6667cqw 4cqw;background:#f5f6f8}
+.morning{background:#0e2643;color:#f2f4f8}
+.kicker{font:700 1.25cqw/1.4 Inter,sans-serif;letter-spacing:.106cqw;color:#1664cb}
+.morning .kicker{color:#8bb9fd}
+.scene{display:grid;grid-template-columns:35% 58.9%;justify-content:space-between;align-items:center;margin-top:4.12cqw}
+.copy>div{font-size:3.81cqw;line-height:1.12;font-weight:800;letter-spacing:-.09cqw}
+.copy p{margin:2.08cqw 0 0;color:#adb8cb;font:600 1.875cqw/1.28 Inter,sans-serif;letter-spacing:0}
+.brief{background:white;border-radius:1.35cqw;overflow:hidden;box-shadow:0 1.5cqw 3cqw #0003}
+.briefTitle{color:white;background:#1664cb;font-size:1.355cqw;font-weight:700;line-height:1.25;padding:1.25cqw 1.67cqw}
+.alerts{display:grid;padding:1.46cqw 1.67cqw 1.875cqw;gap:.625cqw}
+.entry,.empty{background:#fff;border-left:.315cqw solid #1664cb;color:#394961;overflow-wrap:anywhere}
+.entry b{display:block;color:#1a232f;font-weight:700;margin-bottom:.22cqw}
+.alerts .entry{border-width:.417cqw;padding:.675cqw 1.04cqw;font-size:1.25cqw;line-height:1.25;border-radius:.52cqw}
+.alerts b{font-size:1.355cqw}
+.danger{background:#fceded;border-color:#d12020}
+.warn{background:#fef5eb;border-color:#f27700}
+.done{background:#edf7ef;border-color:#188f3c}
+.weekTitle{font-size:3.46cqw;letter-spacing:-.1cqw;font-weight:800;line-height:1.15;margin:1.15cqw 0 2.3cqw}
+.scroll{overflow:auto;margin:0 -.5cqw;padding:0 .5cqw .65cqw}
+.week{display:grid;grid-template-columns:7.8cqw repeat(7,minmax(0,1fr));gap:.52cqw;font-size:1.25cqw;line-height:1.26}
+.week .day{text-align:center;font-weight:700;color:#586479;padding-bottom:.42cqw}
+.week>b{padding-top:.85cqw}
+.slot{display:flex;flex-direction:column;gap:.45cqw}
+.week .entry,.week .empty{flex:1;border-radius:.83cqw;box-shadow:0 .2cqw .55cqw #1329420c}
+.week summary{list-style:none;cursor:pointer;padding:.70cqw .75cqw .70cqw .73cqw}
+.week summary::-webkit-details-marker{display:none}
+.week details:hover,.week details[open]{box-shadow:inset 0 0 0 1px #1664cb}
+.week .detail{padding:.6em;white-space:pre-line;border-top:1px solid #ced6e0;line-height:1.45}
+.week .empty{padding:1.5em 0;border:1px dashed #ced6e0;text-align:center;color:#8393a9}
+.caption{margin-top:1.05cqw;color:#1664cb;font-weight:500;font-size:1.47cqw}
+@container(max-width:850px){
+.morning,.schedule{padding:30px 5%}
+.scene{display:block;margin-top:28px}
+.kicker{font-size:12px;letter-spacing:1px}
+.copy>div,.weekTitle{font-size:30px;letter-spacing:-.8px}
+.copy p{font-size:17px;margin:12px 0 24px}
+.brief{border-radius:13px}.briefTitle{font-size:16px;padding:15px}
+.alerts{padding:12px;gap:7px}.alerts .entry{border-width:4px;border-radius:6px;padding:10px;font-size:14px}.alerts b{font-size:15px}
+.weekTitle{margin:12px 0 24px}.week{min-width:900px;grid-template-columns:78px repeat(7,minmax(0,1fr));gap:6px;font-size:14px}
+.week summary{padding:9px}.week .entry{border-width:3px;border-radius:8px}.caption{font-size:15px;margin-top:16px}
+}
+@container(min-width:851px){.alerts{max-height:39cqw;overflow:auto}.week summary{min-height:6.36cqw}}
+
+
+.stMainBlockContainer{padding-bottom:0}
+.stTabs [role=tablist]{overflow-x:auto}
+.stTabs [role=tabpanel]{padding:18px 4% 0!important}
+.stTabs [role=tabpanel]:has(.morning){padding-top:0!important}
+.morning,.schedule{min-height:auto;padding:3.4cqw 4cqw}
+.schedule{padding:12px 4cqw}
+.scene{margin:0;grid-template-columns:40% 55%}
+.copy>div{margin-top:16px;font-size:clamp(30px,3.5cqw,54px)}
+.copy p{font-size:clamp(16px,1.35cqw,22px);line-height:1.5;margin-top:14px}
+.kicker{font-size:clamp(12px,1cqw,15px)}
+.briefTitle{font-size:17px;padding:14px 20px}
+.alerts{padding:14px;gap:8px}
+.alerts .entry{font-size:15px;padding:10px 15px;border-width:4px}
+.alerts b{font-size:16px}
+.guide{background:#f3f7fd}
+.nvfooter{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:40px;padding:24px 4%;background:#0e2643;color:#b8c8df;font:14px Inter,sans-serif}
+.nvfooter b{color:white;font-size:19px}
+.nvfooter nav{margin-left:auto;display:flex;gap:20px}
+.nvfooter a{color:#dbeaff;text-decoration:none}
+.nvfooter a:hover{text-decoration:underline}
+.caption{font-size:16px}
+.stTabs [role=tabpanel] [data-testid=stForm]{padding:20px}
+@container(max-width:850px){.morning{padding:28px 5%}.copy p{margin-bottom:20px}}
+
+
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"]{min-height:calc(100dvh - 3.4rem)}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"]:has(.nvfooter){margin-top:auto}
+
+
+.signin{background:#0e2643;color:white;padding:34px 5%;border-radius:18px;margin:2rem 0}
+.signin .kicker{color:#92bcff}
+.signin h1{color:white;font:800 clamp(24px,3.4vw,48px) Inter,sans-serif;letter-spacing:-.04em}
+.stMainBlockContainer:not(:has(.stTabs)){max-width:1120px;padding-inline:4%}
+.st-key-identity{padding:0 4%;font:600 16px Inter,sans-serif}
+.st-key-identity [data-testid=stText]{font:600 16px Inter,sans-serif;color:#0e2643}
+
+.stTabs input:disabled{opacity:1;color:#30435b;-webkit-text-fill-color:#30435b}
+
+/* Phone layout. Keep the same shift details, filters and form state. */
+@container (max-width:850px){
+  .schedule .scroll{margin:0;padding:0;overflow:visible}
+  .week{min-width:0;grid-template-columns:52px repeat(2,minmax(0,1fr));
+    grid-template-rows:auto repeat(7,auto);grid-auto-flow:column;gap:8px}
+  .week>b{padding:0 0 4px;text-align:center;color:#173655}
+  .week .day{align-self:center;line-height:1.55;font-size:13px}
+  .week .slot{min-width:0;gap:6px}
+  .week .entry,.week .empty{min-height:50px;border-radius:10px}
+  .week .empty{display:grid;place-items:center;padding:0}
+  .week summary{min-height:50px;font-size:13px;line-height:1.5}
+  .week summary b{font-size:14px}
+  .week .detail{font-size:14px}
+  .week summary::after{content:"＋";display:block;color:#1664cb;font-weight:bold}
+  .week details[open] summary::after{content:"−"}
+
+  .schedule .caption{font-size:14px}
+}
+@media (max-width:760px){
+  .stMainBlockContainer{padding-top:4.25rem}
+  .st-key-identity [data-testid=stHorizontalBlock]{flex-wrap:nowrap;gap:10px}
+  .st-key-identity [data-testid=stColumn]:first-child{flex:1 1 0!important;min-width:0!important}
+  .st-key-identity [data-testid=stColumn]:last-child{flex:0 0 82px!important;min-width:0!important}
+  .st-key-identity [data-testid=stText]{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+  .stTabs [role=tablist]{flex-wrap:wrap!important;height:auto!important;gap:5px;padding-block:5px}
+  .stTabs [role=tab]{flex:1 0 42%;justify-content:center;min-height:44px;padding:0 10px;border-radius:10px;background:#e7edf6;color:#203f65}
+  .stTabs [role=tab] p{font-size:13px}
+  .stTabs [role=tab][aria-selected=true]{background:#1664cb;color:#fff}
+  .stTabs [data-baseweb=tab-highlight],.stTabs [data-baseweb=tab-border]{display:none}
+  .stTabs [role=tabpanel]{padding-top:12px!important}
+  .stButton button,.stDownloadButton button,.stFormSubmitButton button,
+  [data-testid=stExpander] summary,[data-testid=stCheckbox] label{min-height:44px}
+  input,textarea,[data-baseweb=select] input{font-size:16px!important}
+  [data-testid=stForm],.stTabs [role=tabpanel] [data-testid=stForm]{padding:14px}
+  .st-key-usta_main [data-testid=stForm]{padding:0!important}
+  .st-key-usta_main .stFormSubmitButton p{font-size:16px}
+  .st-key-usta_main [data-testid=stAudioInput] label p{font-size:17px}
+  .stMain :is(.stMarkdown,.stText,.stAlert) p,.headline,.stMain h1,.stMain h2,.stMain h3{overflow-wrap:anywhere}
+  .signin{padding:24px 6%;margin:0 0 6px}
+  .signin h1{font-size:28px;line-height:1.18;padding-bottom:0}
+  .nvfooter{gap:6px;flex-direction:column;align-items:start;padding:20px 5% calc(20px + env(safe-area-inset-bottom))}
+  .morning{padding:20px 4%}
+  .copy>div{margin-top:9px;font-size:28px}
+  .copy p{margin:9px 0 15px;font-size:15px}
+  .briefTitle{padding:12px 14px;font-size:15px}
+  .alerts{padding:10px}
+  .alerts .entry{padding:10px 11px;font-size:14px;line-height:1.4}
+  .alerts b{font-size:15px}
+  .trust{gap:12px}
+  .trust>div{padding:16px;overflow-wrap:anywhere}
+  .trust strong{font-size:30px}
+}
+@container (max-width:600px){
+  /* The first eight cells are the corner and dates, followed by two groups of eight. */
+  .week{grid-template-columns:52px minmax(0,1fr);grid-template-rows:repeat(14,auto);gap:4px 8px}
+  .week>div:first-child,.week>b{display:none}
+  .week .day{grid-column:1;grid-row:span 2;align-self:start;padding:9px 0;color:#16375c}
+  .week .slot{grid-column:2;display:block;border-radius:9px;background:white;overflow:hidden}
+  .week .slot::before{content:"Gündüz";display:block;font-weight:700;color:#1664cb;font-size:13px;padding:7px 10px}
+  .week .slot:nth-child(n+18){margin-bottom:9px}
+  .week .slot:nth-child(n+18)::before{content:"Gecə";color:#38486a}
+  .week .slot:has(.empty){display:flex;align-items:center;background:#eaf0f5}
+  .week .empty{display:block;background:none;min-height:0;box-shadow:none;border:0;text-align:right;padding-right:12px}
+  .week summary{position:relative;padding:10px 32px 10px 10px;font-size:14px}
+  .week summary::after{position:absolute;right:9px;top:10px}
+  .week .detail{padding:12px;font-size:15px}
+  .week .slot:nth-child(10){grid-row:1} .week .slot:nth-child(18){grid-row:2}
+  .week .slot:nth-child(11){grid-row:3} .week .slot:nth-child(19){grid-row:4}
+  .week .slot:nth-child(12){grid-row:5} .week .slot:nth-child(20){grid-row:6}
+  .week .slot:nth-child(13){grid-row:7} .week .slot:nth-child(21){grid-row:8}
+  .week .slot:nth-child(14){grid-row:9} .week .slot:nth-child(22){grid-row:10}
+  .week .slot:nth-child(15){grid-row:11} .week .slot:nth-child(23){grid-row:12}
+  .week .slot:nth-child(16){grid-row:13} .week .slot:nth-child(24){grid-row:14}
+}
+
+
+
+.nvfooter small{display:block;margin-top:4px;font-size:14px}
+.nvfooter nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.nvfooter nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#dbeaff}
+@media(max-width:760px){
+  .nvfooter nav{margin:4px 0 0;gap:0 18px}
+  .nvfooter a[href^="tel:"]{width:100%}
+}
+
+*{box-sizing:border-box}body{margin:auto;max-width:1600px;background:#f5f6f8;color:#162940;font:16px/1.5 "Segoe UI",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,.switch{display:flex;align-items:center;flex-wrap:wrap;padding:14px 4%;gap:10px;background:white}
+header{border-bottom:1px solid #dce5ef}header strong{font-size:22px;letter-spacing:-.6px}header span{font-size:12px;color:#155ab4;background:#eaf3ff;border-radius:24px;padding:4px 10px;font-weight:bold}
+header a{margin-left:auto;color:#165ab9;font-weight:600;text-decoration:none}
+button{cursor:pointer;font:600 15px inherit;font-family:inherit;font-size:15px;font-weight:600;padding:10px 16px;min-height:44px;border:1px solid #cedcea;border-radius:24px;background:white;color:#23405f}
+button[aria-pressed=true],button:hover{background:#1664cb;border-color:#1664cb;color:white}
+.canvas{width:100%;margin:0}main{flex:1}aside,article{margin:24px 4%;padding:20px;background:white;border-radius:14px;box-shadow:0 2px 9px #1329420c}
+aside{color:#475c74}h1{font-size:clamp(24px,3vw,42px);margin:24px 4% 0}h2{margin:0 0 10px;font-size:20px}
+article p{max-width:65ch}blockquote{margin:12px 0 24px;border-left:4px solid #1664cb;padding:12px 18px;background:#f0f6ff}
+.nvfooter{margin-top:16px}#result{margin-top:16px}#result .entry{padding:16px;margin-top:10px}
+@media(max-width:600px){header a{font-size:14px}.switch{gap:6px}.switch button{flex:auto;padding:9px;font-size:14px}aside{font-size:14px}}
+</style>
+<header><strong>Növbətçi AI</strong><span>DEMO</span><a href="https://github.com/tnabizada17077/novbetci-ai">GitHub ↗</a></header>
+<nav class="switch" aria-label="Bölmələr">
+<button aria-controls="brief" aria-pressed="true">Brifinq</button>
+<button aria-controls="note" aria-pressed="false">Növbə təhvili</button>
+<button aria-controls="week" aria-pressed="false">Həftəlik cədvəl</button></nav>
+<main>
+<div id="brief"><section class="canvas"><div class="morning">
+      <div class="scene"><div class="copy"><span class="kicker">NÖVBƏTÇİ AI &nbsp; / &nbsp; 08.08.2026</span>
+      <div>Növbə brifinqi</div><p>2 açıq məsələ · 1 kritik · 1 təsdiqsiz təhvil</p></div>
+      <div class="brief"><div class="briefTitle">Sex 1 · Səhər brifinqi · Gecə növbəsi</div>
+      <div class="alerts"><div class="entry danger"><b>⛔ Nasos 3 · İşlətmək olmaz</b>Murad · 07.08.2026 · Gecə · Güclü vibrasiya · Nasos dayandırılıb. Mexanik baxışı gözlənilir.</div><div class="entry warn"><b>⚠️ Pres 1 · Təsdiqlənməyib</b>Aysel · 07.08.2026 · Gündüz · Şlanqda sızma · Şlanq dəyişdirilməlidir.</div><div class="entry warn"><b>⚠️ 1 təhvil təsdiqlənməyib</b>07.08.2026, Gecə · Murad → Aysel</div><div class="entry done"><b>✅ Konveyer 2</b>Sensor dəyişdirildi. · D9-K-02</div></div></div></div></div></section></div>
+<div id="note" hidden><h1>Növbə təhvili</h1>
+<article><h2>Murad → Aysel · 07.08.2026 · Gecə</h2>
+<blockquote>Üçüncü nasos güclü titrəyirdi, saxladıq. Mexanik baxmalıdır. İkinci konveyerin sensorunu dəyişdik, indi işləyir.</blockquote>
+<button id="show" aria-expanded="false" aria-controls="result">Hazır təhvil nümunəsinə bax</button>
+<div id="result" hidden><div class="entry danger"><b>Nasos 3 · Kritik</b>Nasos dayandırılıb. Mexanik baxışı gözlənilir.</div>
+<div class="entry done"><b>Konveyer 2 · Həll olunub</b>Sensor dəyişdirildi.</div>
+<p>Qeydləri yoxladıqdan sonra növbəni qəbul edin.</p>
+<button id="accept">Qəbulu sına</button><p role="status"></p></div></article></div>
+<div id="week" hidden><h1>3–9 avqust 2026</h1><section class="canvas"><div class="schedule">
+        <div class="scroll"><div class="week"><div></div><div class="day">B.e.<br>03.08</div><div class="day">Ç.a.<br>04.08</div><div class="day">Çər.<br>05.08</div><div class="day">C.a.<br>06.08</div><div class="day">Cümə<br>07.08</div><div class="day">Şən.<br>08.08</div><div class="day">Bazar<br>09.08</div><b>Gündüz</b><div class="slot"><details class="entry "><summary><b>Aysel → Murad</b>0 bənd ✅</summary><div class="detail">03.08.2026
+Aysel → Murad
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry "><summary><b>Aysel → Murad</b>0 bənd ✅</summary><div class="detail">04.08.2026
+Aysel → Murad
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry "><summary><b>Aysel → Murad</b>0 bənd ✅</summary><div class="detail">05.08.2026
+Aysel → Murad
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry "><summary><b>Aysel → Murad</b>0 bənd ✅</summary><div class="detail">06.08.2026
+Aysel → Murad
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry warn"><summary><b>Aysel → Murad</b>1 açıq ⚠️</summary><div class="detail">07.08.2026
+Aysel → Murad
+Şlanq dəyişdirilməlidir. 
+1 bənd · 0 kritik · 1 açıq
+Təsdiqlənib
+Pres 1 · Şlanqda sızma · Müvəqqəti həll · Yüksək</div></details></div><div class="slot"><div class="empty">—</div></div><div class="slot"><div class="empty">—</div></div><b>Gecə</b><div class="slot"><details class="entry "><summary><b>Murad → Aysel</b>0 bənd ✅</summary><div class="detail">03.08.2026
+Murad → Aysel
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry danger"><summary><b>Murad → Aysel</b>🔁 K-02 · 2 dəfə</summary><div class="detail">04.08.2026
+Murad → Aysel
+Lent tənzimləndi. 
+1 bənd · 0 kritik · 0 açıq
+Təsdiqlənib
+Konveyer 2 · Lent sürüşürdü · Həll olunub · Normal</div></details></div><div class="slot"><details class="entry "><summary><b>Murad → Aysel</b>0 bənd ✅</summary><div class="detail">05.08.2026
+Murad → Aysel
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry "><summary><b>Murad → Aysel</b>0 bənd ✅</summary><div class="detail">06.08.2026
+Murad → Aysel
+Növbə ərzində nasazlıq qeydə alınmayıb.
+0 bənd · 0 kritik · 0 açıq
+Təsdiqlənib</div></details></div><div class="slot"><details class="entry danger"><summary><b>Murad → Aysel</b>⛔ P-03 · 🔁 K-02 · 2 dəfə · təsdiqsiz ⚠️ · 1 açıq ⚠️</summary><div class="detail">07.08.2026
+Murad → Aysel
+Nasos dayandırılıb. Mexanik baxışı gözlənilir. Sensor dəyişdirildi. 
+2 bənd · 1 kritik · 1 açıq
+Təsdiqsiz
+Nasos 3 · Güclü vibrasiya · Açıq · Kritik
+Konveyer 2 · Sensor xətası · Həll olunub · Normal</div></details></div><div class="slot"><div class="empty">—</div></div><div class="slot"><div class="empty">—</div></div></div></div>
+        <div class="caption">Ətraflı baxmaq üçün növbəni seçin.</div>
+        </div></section></div>
+<aside><h2>İnteraktiv demo</h2>Bu nümunədə məlumatlar uydurmadır. Təhvil prosesini sınayın və ya cədvəldə növbəni seçin. Dəyişikliklər saxlanmır. Canlı AI və səsli giriş yalnız ayrıca qurulmuş tətbiqdə mövcuddur.</aside>
+</main><footer class="nvfooter">
+      <div><b>Növbətçi AI</b><small>Azərbaycan</small></div>
+      <nav aria-label="Əlaqə">
+        
+        <a href="https://github.com/tnabizada17077">Əlaqə ↗</a>
+        <a href="https://github.com/tnabizada17077/novbetci-ai#readme">Layihə haqqında ↗</a>
+      </nav></footer>
+<script>
+const tabs=document.querySelectorAll('.switch button');
+for(const tab of tabs) tab.onclick=()=>{for(const b of tabs){
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==tab;
+  b.setAttribute('aria-pressed',b===tab);
+}};
+const show=document.querySelector('#show'),result=document.querySelector('#result');
+show.onclick=()=>{result.hidden=!result.hidden;show.setAttribute('aria-expanded',!result.hidden)};
+const accept=document.querySelector('#accept');
+accept.onclick=()=>{
+  const done=accept.textContent==='Qəbulu sına';
+  accept.nextElementSibling.textContent=done?'Sınaq tamamlandı. Əsl tətbiqdə qəbul vaxtı və əməkdaşın adı qeydə alınır.':'';
+  accept.textContent=done?'Yenidən sına':'Qəbulu sına';
+};
+</script></html>
