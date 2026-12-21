@@ -11,7 +11,9 @@ An outgoing worker says a leaking hose has been temporarily clamped. The next cr
 
 [Phone layout and setup](docs/MOBILE.md)
 
-The public demo uses fictional shifts and a prepared handover. It runs in your browser without employee accounts, microphone access or AI requests. Build it locally with `python build_demo.py preview` after installing dependencies. Only publish the generated preview directory.
+**The public demo runs without an AI API key.** Explore a fictional shift briefing, acknowledge a prepared handover and open the weekly timeline. The demo never accesses your microphone or sends data to an AI provider. Live agents, voice transcription and AI-generated handovers require a separately configured local app.
+
+Build it locally with `python build_demo.py preview` after installing dependencies. Only publish the generated preview directory.
 
 ## Try it locally
 
