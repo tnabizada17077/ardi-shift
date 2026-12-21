@@ -1,0 +1,6 @@
+streamlit==1.65.0
+python-dotenv==1.2.3
+openai==3.62.2
+anthropic>=0.40,<2
+google-genai==2.19.0
+fpdf2==2.8.9

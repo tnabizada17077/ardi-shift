@@ -1,0 +1,689 @@
+{
+  "cases": [
+    {
+      "id": "E13",
+      "note": "Birinci presin qoruyucusu sınıb. İşə salmayın.",
+      "expected": [
+        {
+          "match": "Birinci",
+          "equipment_id": "PRS-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "note": "İkinci presin rezinini dəyişdik, sızma kəsildi.",
+      "expected": [
+        {
+          "match": "İkinci",
+          "equipment_id": "PRS-02",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "note": "Kompressora müvəqqəti filtr qoyuldu. Yalnız aşağı yüklə işləsin.",
+      "expected": [
+        {
+          "match": "Kompressora",
+          "equipment_id": "KMP-01",
+          "status": "temporary_fix",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "note": "Насос 3 гудит, причина пока неизвестна.",
+      "expected": [
+        {
+          "match": "Насос",
+          "equipment_id": "P-3",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "note": "B xəttinin təcili dayanma düyməsi işləmir. İstismar qadağandır.",
+      "expected": [
+        {
+          "match": "B",
+          "equipment_id": "KNV-02",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "note": "A xəttində lent dəyişdirildi. Sınaq bitdi, işlətməyə icazə verilib.",
+      "expected": [
+        {
+          "match": "A",
+          "equipment_id": "KNV-01",
+          "status": "fixed",
+          "safe_to_run": "yes",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "note": "Robotun kabelini müvəqqəti bağladıq, yenisi lazımdır.",
+      "expected": [
+        {
+          "match": "Robotun",
+          "equipment_id": "QAY-01",
+          "status": "temporary_fix",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "note": "Упаковка рвёт плёнку, нужна настройка.",
+      "expected": [
+        {
+          "match": "Упаковка",
+          "equipment_id": "QAD-01",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "note": "Кран не держит груз. Не включать.",
+      "expected": [
+        {
+          "match": "Кран",
+          "equipment_id": "KRN-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "note": "Soba qapısının kilidini dəyişdik, nasazlıq aradan qalxdı.",
+      "expected": [
+        {
+          "match": "Soba",
+          "equipment_id": "SOB-01",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "note": "O aparatın ekranı yanmır, nömrəsini oxumaq olmur.",
+      "expected": [
+        {
+          "match": "O",
+          "equipment_id": "unknown",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "note": "Soyuducu nasosun muftası dəyişdi. İstifadəyə icazə verildi.",
+      "expected": [
+        {
+          "match": "Soyuducu",
+          "equipment_id": "P-3",
+          "status": "fixed",
+          "safe_to_run": "yes",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E25",
+      "note": "На конвейере B временно закрепили ролик, только малая скорость.",
+      "expected": [
+        {
+          "match": "На",
+          "equipment_id": "KNV-02",
+          "status": "temporary_fix",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E26",
+      "note": "Компрессор перегревается. Пуск запрещён.",
+      "expected": [
+        {
+          "match": "Компрессор",
+          "equipment_id": "KMP-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E27",
+      "note": "Сварочный робот откалиброван, ошибка устранена.",
+      "expected": [
+        {
+          "match": "Сварочный",
+          "equipment_id": "QAY-01",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E28",
+      "note": "Pres 1 salniki axıdır, hələlik altına qab qoyuldu.",
+      "expected": [
+        {
+          "match": "Pres",
+          "equipment_id": "PRS-01",
+          "status": "temporary_fix",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E29",
+      "note": "Kran pultunun batareyası dəyişdi, problem həll olundu.",
+      "expected": [
+        {
+          "match": "Kran",
+          "equipment_id": "KRN-01",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E30",
+      "note": "Qablaşdırma sensorunu müvəqqəti bərkitdik, yalnız əl rejimində işləsin.",
+      "expected": [
+        {
+          "match": "Qablaşdırma",
+          "equipment_id": "QAD-01",
+          "status": "temporary_fix",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E31",
+      "note": "Печь отключена из-за трещины, запускать нельзя.",
+      "expected": [
+        {
+          "match": "Печь",
+          "equipment_id": "SOB-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E32",
+      "note": "Pres 2 manometrinin şüşəsi çatlayıb, ehtiyat yoxdur.",
+      "expected": [
+        {
+          "match": "Pres",
+          "equipment_id": "PRS-02",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E33",
+      "note": "A xəttində motorun vibrasiyası artıb. Ölçmək lazımdır.",
+      "expected": [
+        {
+          "match": "A",
+          "equipment_id": "KNV-01",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E34",
+      "note": "У неизвестного станка оголён провод, не включать.",
+      "expected": [
+        {
+          "match": "У",
+          "equipment_id": "unknown",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E35",
+      "note": "Nasos 3-də şlanqa müvəqqəti xomut vurduq.",
+      "expected": [
+        {
+          "match": "Nasos",
+          "equipment_id": "P-3",
+          "status": "temporary_fix",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E36",
+      "note": "Компрессор проверен после замены реле, дефект устранён.",
+      "expected": [
+        {
+          "match": "Компрессор",
+          "equipment_id": "KMP-01",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E37",
+      "note": "Robotun avtomatik rejimi xarabdır. Yalnız əl rejiminə icazə var.",
+      "expected": [
+        {
+          "match": "Robotun",
+          "equipment_id": "QAY-01",
+          "status": "open",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E38",
+      "note": "Paketləmə maşınının datçiki dəyişdi, işə salmağa icazə var.",
+      "expected": [
+        {
+          "match": "Paketləmə",
+          "equipment_id": "QAD-01",
+          "status": "fixed",
+          "safe_to_run": "yes",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E39",
+      "note": "Kranın sağa hərəkəti zamanı tıkıltı gəlir.",
+      "expected": [
+        {
+          "match": "Kranın",
+          "equipment_id": "KRN-01",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E40",
+      "note": "Peçin tutacağını müvəqqəti bərkitdik, yenisi sifarişdədir.",
+      "expected": [
+        {
+          "match": "Peçin",
+          "equipment_id": "SOB-01",
+          "status": "temporary_fix",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E41",
+      "note": "Пресс 2 временно отрегулирован, работать только на половине давления.",
+      "expected": [
+        {
+          "match": "Пресс",
+          "equipment_id": "PRS-02",
+          "status": "temporary_fix",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E42",
+      "note": "Пресс 1 больше не течёт, уплотнение заменено.",
+      "expected": [
+        {
+          "match": "Пресс",
+          "equipment_id": "PRS-01",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E43",
+      "note": "B xəttində sıxışan rolik dəyişdi, problem bitdi.",
+      "expected": [
+        {
+          "match": "B",
+          "equipment_id": "KNV-02",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E44",
+      "note": "A xətti dayanıb. Qırılan zəncirə görə qoşmaq olmaz.",
+      "expected": [
+        {
+          "match": "A",
+          "equipment_id": "KNV-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E45",
+      "note": "Kompressorun manometri sıfırda qalıb, yoxlama lazımdır.",
+      "expected": [
+        {
+          "match": "Kompressorun",
+          "equipment_id": "KMP-01",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E46",
+      "note": "P-3 valında çat var. Nasosu işlətməyin.",
+      "expected": [
+        {
+          "match": "P-3",
+          "equipment_id": "P-3",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E47",
+      "note": "Qaynaq robotunda izolyasiya zədələnib, işə salmaq olmaz.",
+      "expected": [
+        {
+          "match": "Qaynaq",
+          "equipment_id": "QAY-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E48",
+      "note": "Упаковка без защитной крышки. Запуск запрещён.",
+      "expected": [
+        {
+          "match": "Упаковка",
+          "equipment_id": "QAD-01",
+          "status": "open",
+          "safe_to_run": "no",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E49",
+      "note": "Sobanın temperaturu dalğalanır, səbəb aydın deyil.",
+      "expected": [
+        {
+          "match": "Sobanın",
+          "equipment_id": "SOB-01",
+          "status": "open",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E50",
+      "note": "Talın düyməsi müvəqqəti düzəldildi, ancaq aşağı sürətlə işləsin.",
+      "expected": [
+        {
+          "match": "Talın",
+          "equipment_id": "KRN-01",
+          "status": "temporary_fix",
+          "safe_to_run": "limited",
+          "unknown_fields": [
+            "responsible",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E51",
+      "note": "P-3-də əvvəlki şlanq sızması kəsildi, şlanqı dəyişdik.",
+      "expected": [
+        {
+          "match": "P-3-də",
+          "equipment_id": "P-3",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ],
+          "related_open_item_id": "ITM-0170"
+        }
+      ],
+      "open_items": [
+        {
+          "id": "ITM-0170",
+          "equipment_id": "P-3",
+          "problem": "Şlanq sızır",
+          "status": "open",
+          "priority": "high",
+          "shift_date": "01.12.2026",
+          "shift": "Gündüz"
+        }
+      ]
+    },
+    {
+      "id": "E52",
+      "note": "İkinci presin lampasını dəyişdik, işıq bərpa olundu. Hidravlika ilə bağlı iş görülməyib.",
+      "expected": [
+        {
+          "match": "İkinci",
+          "equipment_id": "PRS-02",
+          "status": "fixed",
+          "safe_to_run": "unknown",
+          "unknown_fields": [
+            "responsible",
+            "deadline",
+            "safe_to_run"
+          ],
+          "related_open_item_id": "none"
+        }
+      ],
+      "open_items": [
+        {
+          "id": "ITM-0170",
+          "equipment_id": "PRS-02",
+          "problem": "Hidravlika sızır",
+          "status": "open",
+          "priority": "high",
+          "shift_date": "01.12.2026",
+          "shift": "Gündüz"
+        }
+      ]
+    }
+  ]
+}

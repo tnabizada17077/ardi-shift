@@ -1,0 +1,32 @@
+{
+  "_doc": "Synthetic older shifts (3-6 days ago) for the Nəzarətçi paneli. All items fixed, so they never change the stage demo's open items. Ids H-xxxx do not affect ITM numbering.",
+  "shifts": [
+    {"handover_id": "week-1", "days_ago": 6, "shift": "Gündüz", "area": "Mexanika", "handed_over_by": "Vüqar Quliyev", "received_by": "Səbinə Rzayeva",
+     "receipt": {"name": "Səbinə Rzayeva", "time": "20:04", "confirmed": [], "unconfirmed": []},
+     "summary": "Konveyer A-da lent yenidən tarazlandı, növbə sakit keçdi.", "general_notes": [],
+     "items": [
+      {"id": "H-W01", "equipment_id": "KNV-01", "equipment_mention": "lent", "problem": "Lent bir tərəfə sürüşürdü", "action_taken": "Lent tarazlandı", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "normal", "safety_note": "none", "safe_to_run": "yes", "responsible": "Vüqar Quliyev", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "lent sürüşürdü, tarazladıq", "confidence": "high"},
+      {"id": "H-W02", "equipment_id": "QAD-01", "equipment_mention": "qablaşdırma", "problem": "Plyonka rulonu dəyişdirildi", "action_taken": "Yeni rulon taxıldı", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "normal", "safety_note": "none", "safe_to_run": "yes", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "plyonkanı dəyişdik", "confidence": "high"}]},
+    {"handover_id": "week-2", "days_ago": 5, "shift": "Gecə", "area": "Mexanika", "handed_over_by": "Səbinə Rzayeva", "received_by": "Orxan Babayev",
+     "receipt": {"name": "Orxan Babayev", "time": "08:06", "confirmed": ["H-W03"], "unconfirmed": []},
+     "summary": "Soyuducu su nasosu P-3 gecə özbaşına dayandı, yenidən işə salındı. Pres 1-də yağ səviyyəsi bərpa edildi.", "general_notes": [],
+     "items": [
+      {"id": "H-W03", "equipment_id": "P-3", "equipment_mention": "nasos 3", "problem": "Nasos özbaşına dayandı", "action_taken": "Yenidən işə salındı", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "high", "safety_note": "unknown", "safe_to_run": "unknown", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "nasos üç özü dayandı, yenidən yandırdıq", "confidence": "high"},
+      {"id": "H-W04", "equipment_id": "PRS-01", "equipment_mention": "pres 1", "problem": "Hidravlik yağ səviyyəsi aşağı idi", "action_taken": "Yağ əlavə edildi", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "normal", "safety_note": "none", "safe_to_run": "yes", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "pres birə yağ tökdük", "confidence": "high"}]},
+    {"handover_id": "week-3", "days_ago": 5, "shift": "Gündüz", "area": "Elektrik", "handed_over_by": "Nicat Əhmədov", "received_by": "Fərid Kərimov",
+     "summary": "Qaynaq robotunda sensor kabeli dəyişdirildi; təhvil təsdiqlənməyib.", "general_notes": [],
+     "items": [
+      {"id": "H-W05", "equipment_id": "QAY-01", "equipment_mention": "robot", "problem": "Sensor kabeli qırılmışdı", "action_taken": "Kabel dəyişdirildi", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "high", "safety_note": "none", "safe_to_run": "yes", "responsible": "Nicat Əhmədov", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "robotun sensor kabeli qırılıb, dəyişdik", "confidence": "high"}]},
+    {"handover_id": "week-4", "days_ago": 4, "shift": "Gecə", "area": "İstehsal", "handed_over_by": "Orxan Babayev", "received_by": "Vüqar Quliyev",
+     "receipt": {"name": "Vüqar Quliyev", "time": "08:12", "confirmed": ["H-W06"], "unconfirmed": []},
+     "summary": "Soyuducu su nasosu P-3 yenə özbaşına dayandı və yenidən işə salındı (təkrarlanan problem). Soba temperaturu qaydasındadır.", "general_notes": ["Soba temperaturu normada"],
+     "items": [
+      {"id": "H-W06", "equipment_id": "P-3", "equipment_mention": "nasos üç", "problem": "Nasos yenə özbaşına dayandı", "action_taken": "Yenidən işə salındı", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "critical", "safety_note": "unknown", "safe_to_run": "unknown", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "nasos üç yenə dayandı, restart etdik", "confidence": "high"},
+      {"id": "H-W07", "equipment_id": "SOB-01", "equipment_mention": "soba", "problem": "none", "action_taken": "Temperatur yoxlandı", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "normal", "safety_note": "none", "safe_to_run": "yes", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "sobaya baxdıq, normaldır", "confidence": "high"}]},
+    {"handover_id": "week-5", "days_ago": 3, "shift": "Gündüz", "area": "Elektrik", "handed_over_by": "Fərid Kərimov", "received_by": "Kamran Əliyev",
+     "receipt": {"name": "Kamran Əliyev", "time": "20:09", "confirmed": [], "unconfirmed": []},
+     "summary": "Körpü kranının limit açarı təmizləndi, kran normal işləyir.", "general_notes": [],
+     "items": [
+      {"id": "H-W08", "equipment_id": "KRN-01", "equipment_mention": "kran", "problem": "Limit açarı çirklənmişdi", "action_taken": "Açar təmizləndi", "status": "fixed", "required_action": "none", "part_needed": "none", "priority": "normal", "safety_note": "none", "safe_to_run": "yes", "responsible": "unknown", "deadline": "unknown", "related_open_item_id": "none", "source_quote": "kranın limit açarını təmizlədik", "confidence": "high"}]}
+  ]
+}

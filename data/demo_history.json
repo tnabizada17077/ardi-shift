@@ -1,0 +1,135 @@
+{
+ "shifts": [
+  {
+   "handover_id": "demo-1",
+   "days_ago": 2,
+   "shift": "Gündüz",
+   "handed_over_by": "Kamran Əliyev",
+   "received_by": "Elnur Məmmədov",
+   "receipt": {
+    "name": "Elnur Məmmədov",
+    "time": "20:05",
+    "confirmed": [
+     "ITM-0001"
+    ],
+    "unconfirmed": []
+   },
+   "items": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "PRS-01",
+     "equipment_mention": "pres 1",
+     "problem": "Hidravlik yağın səviyyəsi aşağı idi",
+     "action_taken": "Yağ əlavə edildi",
+     "status": "fixed",
+     "required_action": "none",
+     "part_needed": "none",
+     "priority": "normal",
+     "safety_note": "none",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "pres 1-də yağ azalmışdı, yağ tökdük",
+     "confidence": "high",
+     "safe_to_run": "yes"
+    },
+    {
+     "id": "ITM-0002",
+     "equipment_id": "QAY-01",
+     "equipment_mention": "robot",
+     "problem": "Qaynaq tikişi əyri gedirdi",
+     "action_taken": "Kalibrovka edildi",
+     "status": "fixed",
+     "required_action": "none",
+     "part_needed": "none",
+     "priority": "normal",
+     "safety_note": "none",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "robotda qaynaq əyri gedirdi, kalibrovka etdim",
+     "confidence": "high",
+     "safe_to_run": "yes"
+    }
+   ],
+   "general_notes": []
+  },
+  {
+   "handover_id": "demo-2",
+   "days_ago": 1,
+   "shift": "Gecə",
+   "handed_over_by": "Elnur Məmmədov",
+   "received_by": "Rauf Həsənov",
+   "receipt": {
+    "name": "Rauf Həsənov",
+    "time": "08:10",
+    "confirmed": [
+     "ITM-0003",
+     "ITM-0004"
+    ],
+    "unconfirmed": [
+     "ITM-0005"
+    ]
+   },
+   "items": [
+    {
+     "id": "ITM-0003",
+     "equipment_id": "KMP-01",
+     "equipment_mention": "kompressor",
+     "problem": "Kompressor çox qızır, 95 dərəcə göstərir, ventilyator səs salır",
+     "action_taken": "Əlavə ventilyator qoyuldu, söndürülmədi (xətt dayanmasın deyə)",
+     "status": "temporary_fix",
+     "required_action": "Podşipnik dəyişilməlidir",
+     "part_needed": "podşipnik",
+     "priority": "critical",
+     "safety_note": "Temperatur 100 dərəcəni keçsə dərhal söndürün",
+     "responsible": "Elnur usta",
+     "deadline": "sabah səhər",
+     "related_open_item_id": "none",
+     "source_quote": "kompressor çox qızır, 95 dərəcə göstərir, вентилятор səs salır. söndürmədik çünki xətt dayanar. Elnur usta bilir, sabah səhər podşipnik gətirəcək",
+     "confidence": "high",
+     "safe_to_run": "limited"
+    },
+    {
+     "id": "ITM-0004",
+     "equipment_id": "P-3",
+     "equipment_mention": "nasos 3",
+     "problem": "Gecə iki dəfə özbaşına dayandı",
+     "action_taken": "Yenidən işə salındı",
+     "status": "open",
+     "required_action": "Elektrik hissəsi yoxlanmalıdır",
+     "part_needed": "unknown",
+     "priority": "high",
+     "safety_note": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "nasos 3 gecə iki dəfə dayandı, перезапуск elədik, elektrikə baxmaq lazımdır",
+     "confidence": "high",
+     "safe_to_run": "unknown"
+    },
+    {
+     "id": "ITM-0005",
+     "equipment_id": "KRN-01",
+     "equipment_mention": "kran",
+     "problem": "Kranın pultu bəzən cavab vermir",
+     "action_taken": "unknown",
+     "status": "open",
+     "required_action": "Pult yoxlanmalıdır",
+     "part_needed": "unknown",
+     "priority": "high",
+     "safety_note": "Kranla işləyəndə ehtiyatlı olun",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "kranın pultu bəzən cavab vermir, ehtiyatlı olun",
+     "confidence": "high",
+     "safe_to_run": "unknown"
+    }
+   ],
+   "general_notes": [
+    "Qablaşdırmada plan 100% yerinə yetirildi"
+   ]
+  }
+ ]
+}

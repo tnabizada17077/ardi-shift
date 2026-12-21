@@ -1,0 +1,337 @@
+{
+ "report": {
+  "Avadanlıq uyğunluğu": "100% (14/14)",
+  "Status uyğunluğu": "100% (14/14)",
+  "safe_to_run uyğunluğu": "100% (14/14)",
+  "Təxmin əvəzinə 'unknown'": "100% (27/27)",
+  "Bənd sayı düzgün (qeyd üzrə)": "100% (12/12)",
+  "Köhnə məsələ ilə keçid": "100% (1/1)"
+ },
+ "misses": [],
+ "results": [
+  {
+   "id": "E01",
+   "note": "Pres birdə yağ sızır, altına vedrə qoyduq, işləyir. Uplotnitelni dəyişmək lazımdır.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "PRS-01",
+     "equipment_mention": "Pres bir",
+     "problem": "Hidravlik yağ sızması",
+     "action_taken": "Altına vedrə qoyulub",
+     "status": "temporary_fix",
+     "required_action": "Üzlük dəyişdirilməlidir",
+     "part_needed": "Uplotnitel",
+     "priority": "critical",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Pres birdə yağ sızır, altına vedrə qoyduq, işləyir. Uplotnitelni dəyişmək lazımdır.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "note": "Lentdə, конвейер A-da motor peregrev edirdi, söndürüb yandırdıq, indi normal işləyir.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "KNV-01",
+     "equipment_mention": "Lentdə, конвейер A-da",
+     "problem": "Motorun həddindən artıq qızması",
+     "action_taken": "Yenidən işə salındı",
+     "status": "fixed",
+     "required_action": "none",
+     "part_needed": "none",
+     "priority": "normal",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Lentdə, конвейер A-da motor peregrev edirdi, söndürüb yandırdıq, indi normal işləyir.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E03",
+   "note": "Сварочный robot iki dəfə ошибка verdi, reset etdik, amma yenə ola bilər, elektrik baxsın.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "QAY-01",
+     "equipment_mention": "Сварочный robot",
+     "problem": "Xəta verir",
+     "action_taken": "Yenidən işə salındı",
+     "status": "open",
+     "required_action": "Elektrik yoxlamalıdır",
+     "part_needed": "unknown",
+     "priority": "high",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "elektrik",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Сварочный robot iki dəfə ошибка verdi, reset etdik, amma yenə ola bilər, elektrik baxsın.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E04",
+   "note": "o böyük maşın yenə səs salır, baxmaq lazımdı",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "unknown",
+     "equipment_mention": "böyük maşın",
+     "problem": "Qeyri-adi səs",
+     "action_taken": "unknown",
+     "status": "open",
+     "required_action": "Baxış keçirilməlidir",
+     "part_needed": "unknown",
+     "priority": "high",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "o böyük maşın yenə səs salır, baxmaq lazımdı",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "E05",
+   "note": "Peçdə termopara xarab olub, temperaturu düz göstərmir. Sobanı söndürdük, işə salmayın. Elektrik Kamran sabah dəyişəcək.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "SOB-01",
+     "equipment_mention": "Peçdə",
+     "problem": "Termopara xarab olub, temperaturu düz göstərmir",
+     "action_taken": "Sobanı söndürdük",
+     "status": "open",
+     "required_action": "Termopara dəyişdirilməlidir",
+     "part_needed": "Termopara",
+     "priority": "critical",
+     "safety_note": "İşə salmayın",
+     "safe_to_run": "no",
+     "responsible": "Kamran",
+     "deadline": "sabah",
+     "related_open_item_id": "none",
+     "source_quote": "Peçdə termopara xarab olub, temperaturu düz göstərmir. Sobanı söndürdük, işə salmayın. Elektrik Kamran sabah dəyişəcək.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E06",
+   "note": "Kompresorun filtrini dəyişdik, planlı iş idi.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "KMP-01",
+     "equipment_mention": "Kompresorun",
+     "problem": "none",
+     "action_taken": "Filtr dəyişdirildi",
+     "status": "fixed",
+     "required_action": "none",
+     "part_needed": "none",
+     "priority": "normal",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Kompresorun filtrini dəyişdik, planlı iş idi.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E07",
+   "note": "Kran pultunda knopka ilişir, skotçla bərkitdik müvəqqəti. Kranı yalnız yavaş rejimdə işlədin. Qablaşdırmada plyonka qurtardı, anbara zayavka verdik.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "KRN-01",
+     "equipment_mention": "Kran",
+     "problem": "Pult düyməsi ilişir",
+     "action_taken": "Müvəqqəti olaraq skotçla bərkidilib",
+     "status": "temporary_fix",
+     "required_action": "Pult düyməsi təmir olunmalı və ya dəyişdirilməlidir",
+     "part_needed": "düymə",
+     "priority": "critical",
+     "safety_note": "Kranı yalnız yavaş rejimdə işlədin",
+     "safe_to_run": "limited",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Kran pultunda knopka ilişir, skotçla bərkitdik müvəqqəti. Kranı yalnız yavaş rejimdə işlədin.",
+     "confidence": "high"
+    },
+    {
+     "id": "ITM-0002",
+     "equipment_id": "QAD-01",
+     "equipment_mention": "Qablaşdırmada",
+     "problem": "Plyonka qurtarıb",
+     "action_taken": "Anbara sifariş verilib",
+     "status": "open",
+     "required_action": "Plyonka gətirilməlidir",
+     "part_needed": "plyonka",
+     "priority": "high",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Qablaşdırmada plyonka qurtardı, anbara zayavka verdik.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E08",
+   "note": "Nasos üçün podşipnikini dəyişdik, səs getdi, normal işləyir.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "P-3",
+     "equipment_mention": "Nasos",
+     "problem": "Podşipnik səs salır",
+     "action_taken": "Podşipnik dəyişdirildi",
+     "status": "fixed",
+     "required_action": "none",
+     "part_needed": "none",
+     "priority": "normal",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "ITM-0100",
+     "source_quote": "Nasos üçün podşipnikini dəyişdik, səs getdi, normal işləyir.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E09",
+   "note": "B xəttində lent sürüşür, natyajkanı bir az çəkdik, hələlik dözür. Sabah tam ayar lazımdır, mexanik Elçin baxacaq.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "KNV-02",
+     "equipment_mention": "B xətti",
+     "problem": "Lent sürüşür",
+     "action_taken": "Natyajka çəkilib",
+     "status": "temporary_fix",
+     "required_action": "Tam ayar edilməlidir",
+     "part_needed": "none",
+     "priority": "critical",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "Elçin",
+     "deadline": "sabah",
+     "related_open_item_id": "none",
+     "source_quote": "B xəttində lent sürüşür, natyajkanı bir az çəkdik, hələlik dözür. Sabah tam ayar lazımdır, mexanik Elçin baxacaq.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "note": "Пресс 2 давление падает, гидравлика течёт, остановили, не запускать пока не поменяют шланг.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "PRS-02",
+     "equipment_mention": "Пресс 2",
+     "problem": "Hidravlik sistemdə təzyiq düşməsi və sızıntı",
+     "action_taken": "Avadanlıq dayandırıldı",
+     "status": "open",
+     "required_action": "Şlanq dəyişdirilməlidir",
+     "part_needed": "Şlanq",
+     "priority": "critical",
+     "safety_note": "İşə salınmamalıdır",
+     "safe_to_run": "no",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Пресс 2 давление падает, гидравлика течёт, остановили, не запускать пока не поменяют шланг.",
+     "confidence": "high"
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "note": "Bir şey qırıldı orda, düzəltdik deyəsən.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "unknown",
+     "equipment_mention": "orda",
+     "problem": "unknown",
+     "action_taken": "unknown",
+     "status": "unknown",
+     "required_action": "unknown",
+     "part_needed": "unknown",
+     "priority": "unknown",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Bir şey qırıldı orda, düzəltdik deyəsən.",
+     "confidence": "low"
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "note": "Pres ikide hidrovlika axir, xomut qoydux, yarim tezyiqde isleyir, Rəşad bu gün şlanqı dəyişəcək. Termik sobanın qapısı bərk bağlanır, yağlamaq lazımdır.",
+   "predicted": [
+    {
+     "id": "ITM-0001",
+     "equipment_id": "PRS-02",
+     "equipment_mention": "Pres iki",
+     "problem": "Hidravlik yağ sızması",
+     "action_taken": "Müvəqqəti xomut qoyulub",
+     "status": "temporary_fix",
+     "required_action": "Şlanq dəyişdirilməlidir",
+     "part_needed": "şlanq",
+     "priority": "critical",
+     "safety_note": "Yarım təzyiqdə işləyir",
+     "safe_to_run": "limited",
+     "responsible": "Rəşad",
+     "deadline": "bu gün",
+     "related_open_item_id": "none",
+     "source_quote": "Pres ikide hidrovlika axir, xomut qoydux, yarim tezyiqde isleyir, Rəşad bu gün şlanqı dəyişəcək.",
+     "confidence": "high"
+    },
+    {
+     "id": "ITM-0002",
+     "equipment_id": "SOB-01",
+     "equipment_mention": "Termik sobanın",
+     "problem": "Qapı bərk bağlanır",
+     "action_taken": "unknown",
+     "status": "open",
+     "required_action": "Yağlamaq lazımdır",
+     "part_needed": "yağ",
+     "priority": "high",
+     "safety_note": "unknown",
+     "safe_to_run": "unknown",
+     "responsible": "unknown",
+     "deadline": "unknown",
+     "related_open_item_id": "none",
+     "source_quote": "Termik sobanın qapısı bərk bağlanır, yağlamaq lazımdır.",
+     "confidence": "high"
+    }
+   ]
+  }
+ ]
+}

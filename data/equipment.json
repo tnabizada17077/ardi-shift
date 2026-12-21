@@ -1,0 +1,12 @@
+[
+  {"id": "PRS-01", "name": "Hidravlik pres №1", "aliases": ["pres 1", "birinci pres", "пресс 1", "press"], "area": "Ştamplama sexi"},
+  {"id": "PRS-02", "name": "Hidravlik pres №2", "aliases": ["pres 2", "ikinci pres", "пресс 2"], "area": "Ştamplama sexi"},
+  {"id": "P-3", "name": "Soyuducu su nasosu P-3", "aliases": ["nasos 3", "üçüncü nasos", "насос 3", "soyuducu nasos"], "area": "Soyutma sistemi"},
+  {"id": "KMP-01", "name": "Hava kompressoru", "aliases": ["kompressor", "компрессор", "hava"], "area": "Kompressor otağı"},
+  {"id": "KNV-01", "name": "Konveyer xətti A", "aliases": ["konveyer", "lent", "лента", "конвейер", "A xətti"], "area": "Yığım xətti A"},
+  {"id": "KNV-02", "name": "Konveyer xətti B", "aliases": ["B xətti", "ikinci lent", "конвейер B"], "area": "Yığım xətti B"},
+  {"id": "QAY-01", "name": "Qaynaq robotu", "aliases": ["robot", "qaynaq", "сварка", "сварочный робот"], "area": "Qaynaq sahəsi"},
+  {"id": "SOB-01", "name": "Termik emal sobası", "aliases": ["soba", "печь", "peç"], "area": "Termik emal"},
+  {"id": "KRN-01", "name": "Körpü kranı 5t", "aliases": ["kran", "кран", "tal"], "area": "Anbar"},
+  {"id": "QAD-01", "name": "Qablaşdırma maşını", "aliases": ["qablaşdırma", "упаковка", "paketləmə"], "area": "Qablaşdırma sahəsi"}
+]

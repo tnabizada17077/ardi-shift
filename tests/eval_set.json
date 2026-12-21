@@ -1,0 +1,32 @@
+{
+  "_doc": "Extractor eval. Per expected item: equipment_id, status, safe_to_run; unknown_fields = fields NOT stated in the note, so the Extractor must output \"unknown\" (no guessing). match = keyword used to pair an expected item with a predicted one when equipment_id differs.",
+  "cases": [
+    {"id": "E01", "note": "Pres birdə yağ sızır, altına vedrə qoyduq, işləyir. Uplotnitelni dəyişmək lazımdır.",
+     "expected": [{"match": "pres", "equipment_id": "PRS-01", "status": "temporary_fix", "safe_to_run": "unknown", "unknown_fields": ["responsible", "deadline", "safe_to_run"]}]},
+    {"id": "E02", "note": "Lentdə, конвейер A-da motor peregrev edirdi, söndürüb yandırdıq, indi normal işləyir.",
+     "expected": [{"match": "motor", "equipment_id": "KNV-01", "status": "fixed", "safe_to_run": "unknown", "unknown_fields": ["responsible", "safe_to_run"]}]},
+    {"id": "E03", "note": "Сварочный robot iki dəfə ошибка verdi, reset etdik, amma yenə ola bilər, elektrik baxsın.",
+     "expected": [{"match": "robot", "equipment_id": "QAY-01", "status": "open", "safe_to_run": "unknown", "unknown_fields": ["deadline", "safe_to_run"]}]},
+    {"id": "E04", "note": "o böyük maşın yenə səs salır, baxmaq lazımdı",
+     "expected": [{"match": "maşın", "equipment_id": "unknown", "status": "open", "safe_to_run": "unknown", "unknown_fields": ["equipment_id", "responsible", "deadline", "safe_to_run"]}]},
+    {"id": "E05", "note": "Peçdə termopara xarab olub, temperaturu düz göstərmir. Sobanı söndürdük, işə salmayın. Elektrik Kamran sabah dəyişəcək.",
+     "expected": [{"match": "termopara", "equipment_id": "SOB-01", "status": "open", "safe_to_run": "no", "unknown_fields": []}]},
+    {"id": "E06", "note": "Kompresorun filtrini dəyişdik, planlı iş idi.",
+     "expected": [{"match": "filtr", "equipment_id": "KMP-01", "status": "fixed", "safe_to_run": "unknown", "unknown_fields": ["safe_to_run"]}]},
+    {"id": "E07", "note": "Kran pultunda knopka ilişir, skotçla bərkitdik müvəqqəti. Kranı yalnız yavaş rejimdə işlədin. Qablaşdırmada plyonka qurtardı, anbara zayavka verdik.",
+     "expected": [{"match": "knopka", "equipment_id": "KRN-01", "status": "temporary_fix", "safe_to_run": "limited", "unknown_fields": ["responsible", "deadline"]},
+                  {"match": "plyonka", "equipment_id": "QAD-01", "status": "open", "safe_to_run": "unknown", "unknown_fields": ["deadline", "safe_to_run"]}]},
+    {"id": "E08", "note": "Nasos üçün podşipnikini dəyişdik, səs getdi, normal işləyir.",
+     "open_items": [{"id": "ITM-0100", "equipment_id": "P-3", "problem": "Podşipnik səs salır", "status": "open", "priority": "high", "shift_date": "01.12.2026", "shift": "Gecə"}],
+     "expected": [{"match": "podşipnik", "equipment_id": "P-3", "status": "fixed", "safe_to_run": "unknown", "related_open_item_id": "ITM-0100", "unknown_fields": ["responsible", "safe_to_run"]}]},
+    {"id": "E09", "note": "B xəttində lent sürüşür, natyajkanı bir az çəkdik, hələlik dözür. Sabah tam ayar lazımdır, mexanik Elçin baxacaq.",
+     "expected": [{"match": "lent", "equipment_id": "KNV-02", "status": "temporary_fix", "safe_to_run": "unknown", "unknown_fields": ["safe_to_run"]}]},
+    {"id": "E10", "note": "Пресс 2 давление падает, гидравлика течёт, остановили, не запускать пока не поменяют шланг.",
+     "expected": [{"match": "давление", "equipment_id": "PRS-02", "status": "open", "safe_to_run": "no", "unknown_fields": ["responsible", "deadline"]}]},
+    {"id": "E11", "note": "Bir şey qırıldı orda, düzəltdik deyəsən.",
+     "expected": [{"match": "qırıldı", "equipment_id": "unknown", "status": "unknown", "safe_to_run": "unknown", "unknown_fields": ["equipment_id", "action_taken", "safe_to_run"]}]},
+    {"id": "E12", "note": "Pres ikide hidrovlika axir, xomut qoydux, yarim tezyiqde isleyir, Rəşad bu gün şlanqı dəyişəcək. Termik sobanın qapısı bərk bağlanır, yağlamaq lazımdır.",
+     "expected": [{"match": "xomut", "equipment_id": "PRS-02", "status": "temporary_fix", "safe_to_run": "limited", "unknown_fields": []},
+                  {"match": "qapı", "equipment_id": "SOB-01", "status": "open", "safe_to_run": "unknown", "unknown_fields": ["responsible", "deadline", "safe_to_run"]}]}
+  ]
+}
