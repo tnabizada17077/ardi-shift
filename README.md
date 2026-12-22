@@ -1,4 +1,8 @@
-# ARDI
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/ardi-light.png">
+  <img src="brand/ardi.png" alt="ARDI" width="232">
+</picture>
+
 
 **A shift handover app for Azerbaijani industrial teams**  
 Sənaye 4.0 Hackathon · 2026 · Python · Streamlit · SQLite

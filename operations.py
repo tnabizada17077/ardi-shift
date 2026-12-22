@@ -13,6 +13,7 @@ from pathlib import Path
 
 import streamlit as st
 import history
+import ardi_brand as brand
 from labels import SHIFTS
 
 ROOT = Path(__file__).parent
@@ -116,7 +117,7 @@ def access():
     if first and st.context.ip_address not in (None,"127.0.0.1","::1","::ffff:127.0.0.1"):
         st.info("İlk admin hesabını bu kompüterdə 127.0.0.1 ünvanından yaradın.")
         return
-    st.html('<div class="signin"><div class="kicker">ARDI</div><h1>Növbə dəyişir, məlumat itmir.</h1></div>')
+    st.html(f'<div class="signin"><div class="ardi-word">{brand.LIGHT}</div><h1>Növbə dəyişir, məlumat itmir.</h1></div>')
     a,b = st.columns([1,1],gap="large")
     with a, st.form("login", clear_on_submit=True):
         st.subheader("Admin hesabı yaradın" if first else "İşçi girişi")

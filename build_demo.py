@@ -1,5 +1,7 @@
 """Build a standalone, synthetic GitHub Pages preview. Run python build_demo.py OUTPUT_DIR."""
 import os
+import base64
+import ardi_brand as brand
 import sys
 import datetime as dt
 from pathlib import Path
@@ -47,6 +49,8 @@ def build():
         footer = render(ui.footer)
     css = (ui.ROOT / "dashboard.css").read_text(encoding="utf-8-sig")
     template = (ui.ROOT / "demo.html").read_text(encoding="utf-8")
+    icon = base64.b64encode((brand.BRAND / "icon.png").read_bytes()).decode("ascii")
+    template = template.replace("ARDI_ICON", icon).replace("<!--WORDMARK-->", brand.DARK)
     return template.replace("/*CSS*/", css).replace("<!--BRIEF-->", brief).replace("<!--WEEK-->", week).replace("<!--FOOT-->", footer)
 
 

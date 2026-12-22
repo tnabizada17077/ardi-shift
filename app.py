@@ -10,6 +10,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import ardi_brand as brand
+from html import escape as html_escape
 import dashboard
 import operations as ops
 import monitoring
@@ -413,7 +415,7 @@ def load_demo():
 
 
 # --- Page ---
-st.set_page_config(page_title="ARDI", page_icon="🏭", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="ARDI", page_icon=str(Path(__file__).parent / "brand" / "icon.png"), layout="wide", initial_sidebar_state="collapsed")
 # Refresh modules cached by Streamlit processes already running on Drive.
 if not hasattr(ops,"profile") or not hasattr(history,"accept_assigned"):
     import importlib
@@ -480,7 +482,8 @@ ss.meta_date=today
 ss.meta_shift=planned
 with st.container(key="identity"):
     who, out = st.columns([5,1],vertical_alignment="center")
-    who.text(" · ".join([person["name"],ROLE,person["area"],planned]) if not ROOT_ADMIN else "ARDI · Admin")
+    identity = " · ".join([person["name"], ROLE, person["area"], planned]) if not ROOT_ADMIN else "Admin"
+    who.html(f'<div class="ardi-person">{brand.ICON}<span>{html_escape(identity)}</span></div>')
     out.button("Çıxış",on_click=ops.sign_out,width="stretch")
 pages = ["Növbə brifinqi","Nəzarətçi paneli","Növbə təhvili","Tarixçə","Admin","Sİ monitorinqi","Haqqında"]
 permitted = {"Usta":[0,2,4,6], "Mühəndis":[0,2,3,4,6], "Nəzarətçi":[0,1,3,4,6], "Admin":list(range(7))}

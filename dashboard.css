@@ -195,3 +195,11 @@
   .nvfooter nav{margin:4px 0 0;gap:0 18px}
   .nvfooter a[href^="tel:"]{width:100%}
 }
+
+.ardi-word{display:inline-block;width:78px;vertical-align:middle;line-height:0}
+.ardi-word img,.ardi-demo img{display:block;width:100%;height:auto}
+.signin .ardi-word{width:132px;margin-bottom:14px}
+.nvfooter .ardi-word{width:88px}
+.ardi-person{display:flex;gap:12px;align-items:center;color:#0e2643;font:600 16px/1.45 Inter,sans-serif;overflow-wrap:anywhere}
+.ardi-person img{width:36px;height:36px;flex:none}
+@media(max-width:760px){.ardi-person{font-size:14px;gap:8px}.ardi-person img{width:30px;height:30px}.ardi-word{width:69px}}

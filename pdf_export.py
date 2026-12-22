@@ -49,6 +49,8 @@ def to_pdf(markdown: str) -> bytes:
 
     cmap = set(TTFont(str(reg)).getBestCmap().keys())
     pdf.add_page()
+    pdf.image(str(Path(__file__).parent / "brand" / "ardi.png"), w=28)
+    pdf.ln(4)
     w = pdf.epw
 
     lines = markdown.split("\n")
