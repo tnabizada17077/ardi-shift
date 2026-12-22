@@ -1,4 +1,4 @@
-"""Növbətçi AI — Koordinator + subagents (Listener, Extractor, Checker, Writer, Q&A)."""
+"""ARDI — Koordinator + subagents (Listener, Extractor, Checker, Writer, Q&A)."""
 import datetime
 import sqlite3
 import hashlib
@@ -413,7 +413,7 @@ def load_demo():
 
 
 # --- Page ---
-st.set_page_config(page_title="Növbətçi AI", page_icon="🏭", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="ARDI", page_icon="🏭", layout="wide", initial_sidebar_state="collapsed")
 # Refresh modules cached by Streamlit processes already running on Drive.
 if not hasattr(ops,"profile") or not hasattr(history,"accept_assigned"):
     import importlib
@@ -480,7 +480,7 @@ ss.meta_date=today
 ss.meta_shift=planned
 with st.container(key="identity"):
     who, out = st.columns([5,1],vertical_alignment="center")
-    who.text(" · ".join([person["name"],ROLE,person["area"],planned]) if not ROOT_ADMIN else "Növbətçi AI · Admin")
+    who.text(" · ".join([person["name"],ROLE,person["area"],planned]) if not ROOT_ADMIN else "ARDI · Admin")
     out.button("Çıxış",on_click=ops.sign_out,width="stretch")
 pages = ["Növbə brifinqi","Nəzarətçi paneli","Növbə təhvili","Tarixçə","Admin","Sİ monitorinqi","Haqqında"]
 permitted = {"Usta":[0,2,4,6], "Mühəndis":[0,2,3,4,6], "Nəzarətçi":[0,1,3,4,6], "Admin":list(range(7))}
@@ -1025,7 +1025,7 @@ with tab_about:
             st.image(str(arch), width="stretch")
     st.markdown("### Tez-tez verilən suallar")
     for qq, aa in [
-        ("Növbətçi AI nədir?", "Növbə sonunda işçinin qısa səsli və ya yazılı qeydini tam növbə təhvil sənədinə çevirən Sİ köməkçisidir. Məqsəd: növbə dəyişəndə heç bir nasazlıq və yarımçıq iş itməsin."),
+        ("ARDI nədir?", "Növbə sonunda işçinin qısa səsli və ya yazılı qeydini tam növbə təhvil sənədinə çevirən Sİ köməkçisidir. Məqsəd: növbə dəyişəndə heç bir nasazlıq və yarımçıq iş itməsin."),
         ("Necə işləyir?", "1) İşçi 30 saniyə danışır. 2) Sİ agentləri avadanlıqları və problemləri ayırır, çatışmayan vacib məlumatı soruşur. 3) Növbəti növbə hazır sənədi alır və kritik bəndləri təsdiqləyir."),
         ("Sİ səhv eşitsə və ya uydursa?", "İşçi mətni göndərməzdən əvvəl görür və düzəldir. Sİ səhv edə bilər. 'Məlum deyil' sahələrini və təhlükəsizlik qeydlərini yoxlayın. Hər bəndin altında işçinin öz sözləri göstərilir, ayrıca Auditor agenti sənədi qeydlə yoxlayır."),
         ("Təhlükəsizlik sualı niyə məcburidir?", "Müvəqqəti təmir olunmuş və ya kritik avadanlığın işləmə şərti bilinmirsə, sənəddə 'İŞƏ SALMAYIN' xəbərdarlığı çıxır və növbəni qəbul edən onu ayrıca təsdiqləməlidir."),

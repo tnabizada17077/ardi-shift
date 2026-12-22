@@ -45,7 +45,7 @@ def arrow(p1, p2, label=None, color=LINE, label_dy=-26):
 
 
 d.rectangle((0,0,W,94),fill="#102844")
-d.text((48,22),"Növbətçi AI    /    Növbə təhvili",font=F_T,fill="white")
+d.text((48,22),"ARDI    /    Növbə təhvili",font=F_T,fill="white")
 d.text((1260,37),"Koordinator + 8 subagent     ·     Streamlit + SQLite",font=F_S,fill="white")
 rows = [
     [("01   İşçi girişi", ["Rol, sahə və növbə yoxlanılır", "İşçi mətn və ya səs daxil edir", "Qaralama işçiyə məxsusdur"]),

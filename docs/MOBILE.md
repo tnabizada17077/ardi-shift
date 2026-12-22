@@ -1,12 +1,12 @@
 # Phone and tablet access
 
-Növbətçi AI uses the same Streamlit server, employee permissions and SQLite records across screen sizes. There is no second app to install. It needs a connection to the running server.
+ARDI uses the same Streamlit server, employee permissions and SQLite records across screen sizes. There is no second app to install. It needs a connection to the running server.
 
 | Worker briefing | Supervisor shift details |
 |---|---|
 | ![Mobile briefing](phone-briefing.png) | ![Expanded shift](phone-schedule.png) |
 
-[Open the HTTPS demo](https://tnabizada17077.github.io/novbetci-ai/) to explore sample shifts on a phone. To enable tap-to-call in the Streamlit app, set `CONTACT_PHONE` in your local `.env` in international format and restart. This number is visible before login and omitted from the static demo.
+[Open the HTTPS demo](https://tnabizada17077.github.io/ardi-shift/) to explore sample shifts on a phone. To enable tap-to-call in the Streamlit app, set `CONTACT_PHONE` in your local `.env` in international format and restart. This number is visible before login and omitted from the static demo.
 
 ## Preview on a computer
 

@@ -89,7 +89,7 @@ def briefing(area, equipment):
     subtitle = (f"{len(opened)} açıq məsələ · {sum(i['priority']=='critical' for i in opened)} kritik · "
                 f"{sum(not s.get('receipt') for s in shifts)} təsdiqsiz təhvil") if shifts else "İlk qeydi yaratmaq üçün “Yeni qeyd” düyməsini seçin."
     st.html(f"""<section class="canvas"><div class="morning">
-      <div class="scene"><div class="copy"><span class="kicker">NÖVBƏTÇİ AI &nbsp; / &nbsp; {dt.date.today():%d.%m.%Y}</span>
+      <div class="scene"><div class="copy"><span class="kicker">ARDI &nbsp; / &nbsp; {dt.date.today():%d.%m.%Y}</span>
       <div>Növbə brifinqi</div><p>{escape(subtitle)}</p></div>
       <div class="brief"><div class="briefTitle">{escape(area)} · {escape(label)}</div>
       <div class="alerts">{''.join(cards)}</div></div></div></div></section>""")
@@ -146,11 +146,11 @@ def footer():
     if re.fullmatch(r"\+[1-9][0-9]{6,14}", phone):
         contact = f'<a href="tel:{phone}">{phone}</a>'
     st.html(f"""<footer class="nvfooter">
-      <div><b>Növbətçi AI</b><small>Azərbaycan</small></div>
+      <div><b>ARDI</b><small>Azərbaycan</small></div>
       <nav aria-label="Əlaqə">
         {contact}
         <a href="https://github.com/tnabizada17077">Əlaqə ↗</a>
-        <a href="https://github.com/tnabizada17077/novbetci-ai#readme">Layihə haqqında ↗</a>
+        <a href="https://github.com/tnabizada17077/ardi-shift#readme">Layihə haqqında ↗</a>
       </nav></footer>""")
 
 

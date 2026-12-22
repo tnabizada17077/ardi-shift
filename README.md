@@ -1,17 +1,17 @@
-# Növbətçi AI
+# ARDI
 
 **A shift handover app for Azerbaijani industrial teams**  
 Sənaye 4.0 Hackathon · 2026 · Python · Streamlit · SQLite
 
-An outgoing worker says a leaking hose has been temporarily clamped. The next crew needs to know which press is affected, whether operation is restricted and who still has to replace the hose. Növbətçi AI turns mixed Azerbaijani and Russian notes into a handover with source quotes, outstanding issues and an assigned recipient.
+An outgoing worker says a leaking hose has been temporarily clamped. The next crew needs to know which press is affected, whether operation is restricted and who still has to replace the hose. ARDI turns mixed Azerbaijani and Russian notes into a handover with source quotes, outstanding issues and an assigned recipient.
 
-[Try the interactive demo](https://tnabizada17077.github.io/novbetci-ai/) · [35-second captioned walkthrough](docs/walkthrough.mp4) · [Evaluation and pilot plan](docs/VALIDATION.md) · [Architecture](docs/architecture.png)
+[Try the interactive demo](https://tnabizada17077.github.io/ardi-shift/) · [35-second captioned walkthrough](docs/walkthrough.mp4) · [Evaluation and pilot plan](docs/VALIDATION.md) · [Architecture](docs/architecture.png)
 
 ![Worker briefing with unresolved issues and pending receipts](docs/briefing.png)
 
 [Phone layout and setup](docs/MOBILE.md)
 
-**The public demo runs without an AI API key.** Explore a fictional shift briefing, acknowledge a prepared handover and open the weekly timeline. The demo never accesses your microphone or sends data to an AI provider. Live agents, voice transcription and AI-generated handovers require a separately configured local app.
+**The public demo opens without a login or AI API key.** Explore a fictional shift briefing, acknowledge a prepared handover and open the weekly timeline. The demo never accesses your microphone or sends data to an AI provider. Live agents, voice transcription and AI-generated handovers require a separately configured local app.
 
 Build it locally with `python build_demo.py preview` after installing dependencies. Only publish the generated preview directory.
 
